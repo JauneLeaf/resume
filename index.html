@@ -829,7 +829,19 @@ timMenu.addEventListener('click',async event=>{
   });
 })();
 </script>
-<style>.archicad-download-trigger{font:inherit;text-align:inherit;border:0;cursor:pointer;width:100%}.archicad-download-trigger:focus-visible,#archicad-downloads a:focus-visible,#archicad-downloads button:focus-visible{outline:2px solid #2f3e5b;outline-offset:3px}#archicad-downloads{box-sizing:border-box;width:min(22rem,calc(100% - 2rem));padding:1.5rem;color:#203248;border:1px solid #cbd9ef;border-radius:1rem;background:#fff;box-shadow:0 12px 40px #223a5550}#archicad-downloads::backdrop{background:#15243870}#archicad-downloads h2{margin:0 0 .75rem}#archicad-downloads a{display:block;margin:.5rem 0;padding:.6rem .8rem;border-radius:.5rem;background:#e8f1ff;color:#203248;text-decoration:underline}#archicad-downloads button{margin-top:.7rem;cursor:pointer}</style>
-<dialog id="archicad-downloads" aria-labelledby="archicad-downloads-title"><h2 id="archicad-downloads-title">Скачать PDF</h2><a href="./downloads/flyer.pdf" download="Флаер.pdf">Флаер (PDF)</a><a href="./downloads/leaflet.pdf" download="Листовка.pdf">Листовка (PDF)</a><form method="dialog"><button type="submit">Закрыть</button></form></dialog>
+<style>.archicad-download-trigger{font:inherit;text-align:inherit;border:0;cursor:pointer;width:100%}.archicad-download-trigger:focus-visible,#archicad-downloads a:focus-visible,#archicad-downloads button:focus-visible{outline:2px solid #2f3e5b;outline-offset:3px}#archicad-downloads{box-sizing:border-box;width:min(58rem,calc(100% - 1rem));max-height:calc(100vh - 1rem);max-height:calc(100dvh - 1rem);overscroll-behavior:contain;overflow:auto;padding:0;color:#203248;border:1px solid #cbd9ef;border-radius:1rem;background:#fff;box-shadow:0 12px 40px #223a5550}#archicad-downloads::backdrop{background:#15243870}#archicad-downloads h2{margin:0 0 .75rem}#archicad-downloads a{display:block;margin:.5rem 0;padding:.6rem .8rem;border-radius:.5rem;background:#e8f1ff;color:#203248;text-decoration:underline}#archicad-downloads button{margin-top:.7rem;cursor:pointer}</style>
+<style>
+.archicad-preview-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.8rem 1rem;background:#fff;border-bottom:1px solid #dfe7ef}
+#archicad-downloads .archicad-preview-top h2{margin:0;font-size:1.15rem}
+#archicad-downloads .archicad-preview-top button{margin:0;padding:.45rem .7rem}
+.archicad-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1rem}
+.archicad-preview-grid figure{margin:0;min-width:0;padding:.65rem;background:#f4f7fb;border-radius:.65rem}
+.archicad-preview-grid figcaption{font-weight:bold;margin:0 0 .45rem}
+.archicad-preview-grid img{display:block;width:auto;max-width:100%;height:auto;max-height:min(65vh,44rem);margin-inline:auto}
+@media(max-width:600px){.archicad-preview-grid{grid-template-columns:1fr;padding:.6rem;gap:.7rem}.archicad-preview-grid img{max-height:none}}
+</style>
+<dialog id="archicad-downloads" aria-labelledby="archicad-downloads-title"><header class="archicad-preview-top"><h2 id="archicad-downloads-title">Флаер и листовка</h2><form method="dialog"><button type="submit">Закрыть</button></form></header>
+<div class="archicad-preview-grid"><figure><figcaption>Флаер</figcaption><img src="./downloads/flyer-preview.webp" alt="Флаер «СПЕКТР»: скидка 20% на дизайн-концепцию, иллюстрация цветного портала" width="730" height="1548" loading="lazy" decoding="async"><a href="./downloads/flyer.pdf" download="Флаер.pdf">Скачать флаер (PDF)</a></figure>
+<figure><figcaption>Листовка</figcaption><img src="./downloads/leaflet-preview.webp" alt="Листовка «СПЕКТР»: пространства вне привычного, услуги студии интерьеров" width="1091" height="1548" loading="lazy" decoding="async"><a href="./downloads/leaflet.pdf" download="Листовка.pdf">Скачать листовку (PDF)</a></figure></div></dialog>
 <script>(()=>{const trigger=document.querySelector('#archicad-download-trigger');const dialog=document.querySelector('#archicad-downloads');trigger.addEventListener('click',()=>{if(!dialog.open)dialog.showModal()});dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));})();</script>
 </body></html>
